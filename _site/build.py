@@ -140,7 +140,7 @@ FOOTER = f"""<footer>
         <small>XRover Tech builds software products and custom business software. Kannur, Kerala, India.</small>
       </div>
       <nav aria-label="Footer">
-        <a href="/">Home</a><a href="/products/">Products</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/contact/">Contact Us</a><a href="mailto:{EMAIL}">{EMAIL}</a>
+        <a href="/">Home</a><a href="/products/">Products</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/contact/">Contact Us</a><a href="/refund-policy/">Refund Policy</a><a href="/cancellation-policy/">Cancellation Policy</a><a href="mailto:{EMAIL}">{EMAIL}</a>
       </nav>
       <small style="margin:0">© 2026 XRover Tech. All rights reserved.</small>
     </div>
@@ -637,6 +637,8 @@ p {{ color: #9aa0b6; }}
 </html>
 """
 write("whatsapp/index.html", _wa_page)
+
+exec(open(os.path.join(HERE, "policies.py"), encoding="utf-8").read())   # Refund & Cancellation policy pages
 
 write("sitemap.xml", SITEMAP)
 print("built: 4 pages, 404, blog", len(POSTS), "posts")
