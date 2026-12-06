@@ -233,6 +233,10 @@ PRODUCTS = [
       short="Chart-analysis software for TradingView",
       blurb="A TradingView indicator that analyses candlestick data in real time and maps zones, levels and alerts directly on the chart, with Telegram notifications.",
       tags=["TradingView", "Pine Script", "Telegram alerts"]),
+ dict(id="academy", name="XRover Trading Academy", color="linear-gradient(135deg,#ffc2cd,#fb6f84)", ab="TA", status=("live", "Live"),
+      short="Beginner trading course with an AI mentor",
+      blurb="A step-by-step course from chart basics to a written trading plan, with quizzes, risk calculators and an AI mentor that answers questions beside every lesson.",
+      tags=["8 modules", "AI mentor", "Quizzes & calculators"]),
  dict(id="adclearx", name="AdClearX", color="linear-gradient(135deg,#7ef0c3,#34d399)", ab="AC", status=("soon", "Early access"),
       short="Ad policy & creative checker for Meta ads",
       blurb="Checks video, poster and text ads against Meta advertising policies before you publish, and suggests improvements to scripts and creatives.",
@@ -415,6 +419,31 @@ products = f"""  <div class="wrap page-head">
     </div>
   </section>
 
+  <section class="band" id="academy">
+    <div class="wrap product">
+      <div>
+        <span class="pill live">Live</span>
+        <h2>XRover Trading Academy</h2>
+        <p class="lead">A beginner trading course built the way experienced traders learn: risk first. Eight modules take students from how markets work to their own written trading plan, with an AI mentor ready to answer questions at every step.</p>
+        {ticks(["8 modules and 22 short lessons with Indian market examples",
+                "AI mentor beside every lesson, aware of what the student is studying",
+                "Quiz at the end of every module with explained answers",
+                "Position-size and expectancy calculators",
+                "Progress saved on the student's device",
+                "Paper-trading path before any real money"])}
+        <div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="/academy/">Start the course</a>{wa_btn("Ask about the course", "the XRover Trading Academy course")}</div>
+        <p class="note-sm">The academy is educational software. It does not give investment advice, recommend securities or place trades.</p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="row"><span>Module 5 · Position sizing</span><span class="ok">Completed</span></div>
+        <div class="row"><span class="mono">"Where should my stop-loss go?"</span><span class="ok">Mentor replied</span></div>
+        <div class="row"><span>Module 5 quiz</span><span class="ok">3 / 3</span></div>
+        <div class="row"><span class="mono">Risk ₹1,000 · 100 shares</span><span class="ok">Calculated</span></div>
+        <div class="row"><span>Course progress</span><span class="ok">14 of 22 lessons</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="adclearx">
     <div class="wrap product">
       <div>
@@ -474,7 +503,7 @@ prod_ld = [{"@type": "ItemList", "name": "XRover Tech products", "itemListElemen
 
 # ---------------------------------------------------------------- SERVICES
 FAQ = [
- ("What does XRover Tech do?", "XRover Tech is a software company. We build our own software products, including XRover CRM, XRover 5, AdClearX and the TradingView to MT5 Connector, and we develop custom software for other businesses."),
+ ("What does XRover Tech do?", "XRover Tech is a software company. We build our own software products, including XRover CRM, XRover 5, XRover Trading Academy, AdClearX and the TradingView to MT5 Connector, and we develop custom software for other businesses."),
  ("Do you build custom software for other companies?", "Yes. We build web applications, SaaS products, automations, integrations, CRM tools and TradingView Pine Script tools for clients."),
  ("Where is XRover Tech based?", "We are based in Kannur, Kerala, India, and work with clients remotely."),
  ("How do we start a project?", "Send us a message with a short description of what you need. We'll reply with questions and next steps, usually within one business day."),
@@ -587,8 +616,8 @@ exec(open(os.path.join(HERE, "blog.py"), encoding="utf-8").read())   # defines P
 
 write("index.html", page("/", "XRover Tech – Software Products & Custom Software Development",
       "XRover Tech is a software company in Kerala, India. Products: XRover CRM with WhatsApp Business API, HR and accounts, plus XRover 5, AdClearX and a TradingView to MT5 Connector.", home_body(LATEST_SECTION)))
-write("products/index.html", page("/products/", "Products – XRover CRM, XRover 5, AdClearX & MT5 Connector | XRover Tech",
-      "XRover CRM: leads, HR, accounts and WhatsApp Business API with voice calls and automated follow-ups. Plus XRover 5, AdClearX and the TradingView to MT5 Connector.", products, prod_ld))
+write("products/index.html", page("/products/", "Products – XRover CRM, XRover 5, Trading Academy, AdClearX & MT5 Connector | XRover Tech",
+      "XRover CRM: leads, HR, accounts and WhatsApp Business API with voice calls and automated follow-ups. Plus XRover 5, XRover Trading Academy, AdClearX and the TradingView to MT5 Connector.", products, prod_ld))
 write("services/index.html", page("/services/", "Custom Software Development Services | XRover Tech",
       "Web apps, SaaS, automation and API integrations, CRM tools, AI features and TradingView Pine Script development by XRover Tech, Kerala, India.", services, faq_ld))
 write("contact/index.html", page("/contact/", "Contact XRover Tech – Software Company, Kerala, India",

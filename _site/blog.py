@@ -152,7 +152,7 @@ LATEST_SECTION = (f"""  <section class="band">
 """ if POSTS else "")
 
 # Sitemap
-_pages = [("/", "1.0"), ("/products/", "0.9"), ("/services/", "0.8"), ("/blog/", "0.8"), ("/contact/", "0.7"), ("/refund-policy/", "0.3"), ("/cancellation-policy/", "0.3")]
+_pages = [("/", "1.0"), ("/products/", "0.9"), ("/academy/", "0.8"), ("/services/", "0.8"), ("/blog/", "0.8"), ("/contact/", "0.7"), ("/refund-policy/", "0.3"), ("/cancellation-policy/", "0.3")]
 _today = TODAY.isoformat()
 SITEMAP = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{(POSTS[0]['date'] if u in ('/', '/blog/') and POSTS else _today)}</lastmod><priority>{pr}</priority></url>\n" for u, pr in _pages) + \
